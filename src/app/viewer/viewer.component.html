@@ -1,34 +1,204 @@
 @if (error; as failure) {
-  <app-viewer-error [error]="failure"></app-viewer-error>
+
+  <app-viewer-error
+    [error]="failure">
+  </app-viewer-error>
+
 } @else if (loading) {
+
   <main class="message" role="status" aria-live="polite">
-    <progress aria-label="Chargement des documents"></progress>
-    <p>La composition des documents est en cours, veuillez patienter pendant le chargement.</p>
+    <progress aria-label="Chargement des documents">
+    </progress>
+
+    <p>
+      La composition des documents est en cours,
+      veuillez patienter pendant le chargement.
+    </p>
   </main>
+
 } @else if (!documents.length) {
-  <main class="message" role="status"><h1>Document non disponible</h1><p>Aucun document à afficher.</p></main>
-} @else {
-  <main class="viewer">
-    <aside>
-      <header>Documents Viewer</header>
-      @if (ais; as details) {
-        <button type="button" (click)="toggleScreen()" [attr.aria-pressed]="secondaryScreen">
-          Positionnement sur écran : {{ secondaryScreen ? 'secondaire' : 'principal' }}
-        </button>
-        <dl>
-          <dt>Session</dt><dd>{{ details.sessionId }}</dd>
-          <dt>Client</dt><dd>{{ details.nomClient }}</dd>
-          <dt>Déclaration</dt><dd>{{ details.declaration }} {{ details.cle }}</dd>
-        </dl>
-        @if (details.idSequence) {
-          <button type="button" (click)="showAttachments()">Pièces jointes présentes, cliquer pour les afficher</button>
-        }
-      }
-      <app-document-menu [documents]="documents" [selected]="selected" (documentSelected)="selectDocument($event)"></app-document-menu>
-    </aside>
-    <section aria-label="Consultation du document">
-      @if (notice) { <p role="alert" class="notice">{{ notice }}</p> }
-      <app-pdf-viewer [document]="selected"></app-pdf-viewer>
-    </section>
+
+  <main class="message" role="status">
+    <h1>Document non disponible</h1>
+    <p>Aucun document à afficher.</p>
   </main>
+
+} @else {
+
+  <main class="viewer" [class.resizing]="isResizing">
+
+    <!-- MENU LATERAL -->
+
+    <aside
+      id="document-sidebar"
+      class="sidebar"
+      [hidden]="menuCollapsed"
+      [style.width.px]="menuWidth">
+
+      <!-- LOGOS -->
+
+      <header class="viewer-header">
+        <img
+          class="logo-icon"
+          src="img/logo.png"
+          alt="">
+
+        <img
+          class="logo-text"
+          src="img/logo_text.png"
+          alt="Documents Viewer">
+      </header>
+
+      <hr class="separator">
+
+      @if (ais; as details) {
+
+        <!-- POSITIONNEMENT ECRAN -->
+
+        <div class="screen-position">
+
+          <span class="label-monitor">
+            Positionnement sur écran
+          </span>
+
+          <button
+            type="button"
+            class="bluesky-button screen-button"
+            (click)="toggleScreen()"
+            [attr.aria-pressed]="secondaryScreen">
+
+            <span class="screen-icon" aria-hidden="true">
+              {{ secondaryScreen ? '✓' : '×' }}
+            </span>
+
+            <span>
+              {{ secondaryScreen ? 'secondaire' : 'principal' }}
+            </span>
+
+          </button>
+
+        </div>
+
+        <hr class="separator">
+
+        <!-- SESSION -->
+
+        <div class="session">
+          <span>Session</span>
+          <span>{{ details.sessionId }}</span>
+        </div>
+
+        <hr class="separator">
+
+        <!-- INFORMATIONS CLIENT -->
+
+        <dl class="client-details">
+
+          <dt>Client</dt>
+          <dd>{{ details.nomClient }}</dd>
+
+          <dt>Déclaration</dt>
+          <dd>
+            {{ details.declaration }} {{ details.cle }}
+          </dd>
+
+        </dl>
+
+        <hr class="separator">
+
+        <!-- PIECES JOINTES -->
+
+        @if (details.idSequence) {
+
+          <button
+            type="button"
+            class="bluesky-button attachments"
+            (click)="showAttachments()">
+
+            <span aria-hidden="true">✓</span>
+
+            <span>
+              Pièces jointes présentes,<br>
+              cliquer pour les afficher
+            </span>
+
+          </button>
+
+          <hr class="separator">
+
+        }
+
+      }
+
+      <!-- LISTE DES DOCUMENTS -->
+
+      <app-document-menu
+        [documents]="documents"
+        [selected]="selected"
+        (documentSelected)="selectDocument($event)">
+      </app-document-menu>
+
+      <hr class="separator">
+
+    </aside>
+
+    <!-- SEPARATEUR REDIMENSIONNABLE -->
+
+    <div class="splitter">
+
+      <div
+        class="resize-handle"
+        [hidden]="menuCollapsed"
+        role="separator"
+        tabindex="0"
+        aria-label="Redimensionner le menu"
+        aria-orientation="vertical"
+        aria-controls="document-sidebar"
+        [attr.aria-valuenow]="menuWidth"
+        [attr.aria-valuemin]="220"
+        [attr.aria-valuemax]="650"
+        (pointerdown)="startResize($event)"
+        (pointermove)="resizeMenu($event)"
+        (pointerup)="stopResize()"
+        (pointercancel)="stopResize()"
+        (lostpointercapture)="stopResize()"
+        (keydown)="resizeWithKeyboard($event)">
+      </div>
+
+      <button
+        type="button"
+        class="splitter-toggle"
+        aria-controls="document-sidebar"
+        [attr.aria-expanded]="!menuCollapsed"
+        [attr.aria-label]="menuCollapsed
+          ? 'Ouvrir le menu'
+          : 'Fermer le menu'"
+        [title]="menuCollapsed ? 'Open' : 'Close'"
+        (click)="toggleMenu()">
+
+        {{ menuCollapsed ? '›' : '‹' }}
+
+      </button>
+
+    </div>
+
+    <!-- LECTEUR PDF -->
+
+    <section
+      class="pdf-panel"
+      aria-label="Consultation du document">
+
+      @if (notice) {
+        <p role="alert" class="notice">
+          {{ notice }}
+        </p>
+      }
+
+      <app-pdf-viewer [document]="selected">
+      </app-pdf-viewer>
+
+    </section>
+
+  </main>
+
 }
