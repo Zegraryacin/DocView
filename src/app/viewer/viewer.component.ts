@@ -18,6 +18,117 @@ type LoadResult = { data: DocumentsAis | DocumentsLre } | { error: ViewerError }
   styleUrl: './viewer.component.scss'
 })
 export class ViewerComponent implements OnInit {
+  menuWidth = 340;
+menuCollapsed = false;
+isResizing = false;
+
+private startX = 0;
+private startWidth = 340;
+private activePointerId: number | null = null;
+
+/**
+ * Ouvre ou ferme le panneau latéral.
+ */
+toggleMenu(): void {
+  this.menuCollapsed = !this.menuCollapsed;
+}
+
+/**
+ * Débute le redimensionnement.
+ */
+startResize(event: PointerEvent): void {
+
+  if (
+    this.menuCollapsed ||
+    this.isResizing ||
+    event.button !== 0
+  ) {
+    return;
+  }
+
+  event.preventDefault();
+
+  this.isResizing = true;
+
+  this.startX = event.clientX;
+  this.startWidth = this.menuWidth;
+  this.activePointerId = event.pointerId;
+
+  const element = event.currentTarget as HTMLElement;
+
+  element.setPointerCapture(event.pointerId);
+}
+
+/**
+ * Redimensionne le menu en temps réel.
+ */
+resizeMenu(event: PointerEvent): void {
+
+  if (
+    !this.isResizing ||
+    event.pointerId !== this.activePointerId
+  ) {
+    return;
+  }
+
+  const delta = event.clientX - this.startX;
+
+  const newWidth = this.startWidth + delta;
+
+  this.menuWidth = Math.max(
+    220,
+    Math.min(650, newWidth)
+  );
+}
+
+/**
+ * Termine le redimensionnement.
+ */
+stopResize(): void {
+  this.isResizing = false;
+  this.activePointerId = null;
+}
+
+/**
+ * Permet le redimensionnement au clavier.
+ */
+resizeWithKeyboard(event: KeyboardEvent): void {
+
+  if (this.menuCollapsed) {
+    return;
+  }
+
+  switch (event.key) {
+
+    case 'ArrowLeft':
+      this.menuWidth = Math.max(
+        220,
+        this.menuWidth - 10
+      );
+      break;
+
+    case 'ArrowRight':
+      this.menuWidth = Math.min(
+        650,
+        this.menuWidth + 10
+      );
+      break;
+
+    case 'Home':
+      this.menuWidth = 220;
+      break;
+
+    case 'End':
+      this.menuWidth = 650;
+      break;
+
+    default:
+      return;
+
+  }
+
+  event.preventDefault();
+}
   private readonly api = inject(DocumentApiService);
   private readonly route = inject(ActivatedRoute);
   private readonly destroyRef = inject(DestroyRef);
