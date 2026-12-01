@@ -1,7 +1,45 @@
-<nav aria-label="Documents">
+<nav class="document-menu" aria-label="Documents">
+
   @for (document of documents; track $index) {
-    <button type="button" (click)="documentSelected.emit(document)" [attr.aria-current]="selected === document ? 'true' : null">
-      {{ document.libelle || document.nom || 'Document ' + ($index + 1) }}
+
+    <button
+      type="button"
+      class="document-item"
+      [class.custom-item-selected]="selected === document"
+      [attr.aria-current]="selected === document
+        ? 'true'
+        : null"
+      (click)="documentSelected.emit(document)">
+
+      <svg
+        class="document-icon"
+        viewBox="0 0 16 16"
+        aria-hidden="true">
+
+        <path
+          d="M3 1.5H10L13 4.5V14.5H3Z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1"/>
+
+        <path
+          d="M10 1.5V4.5H13M5 7H11M5 9H11M5 11H11"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1"/>
+
+      </svg>
+
+      <span class="document-label">
+
+        {{ document.libelle
+           || document.nom
+           || 'Document ' + ($index + 1) }}
+
+      </span>
+
     </button>
+
   }
+
 </nav>
