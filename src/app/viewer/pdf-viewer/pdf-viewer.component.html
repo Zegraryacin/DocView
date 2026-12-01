@@ -1,2 +1,10 @@
-@if (error) { <p role="alert">{{ error }}</p> }
-@if (source) { <iframe [title]="document?.nom || 'Document PDF'" [src]="source"></iframe> }
+@if (error) {
+  <p role="alert">{{ error }}</p>
+}
+
+@if (source) {
+  <iframe
+    [title]="document?.nom || 'Document PDF'"
+    [src]="source">
+  </iframe>
+}
