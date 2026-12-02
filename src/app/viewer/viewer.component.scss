@@ -132,6 +132,10 @@
 }
 
 .screen-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   appearance: none;
   box-sizing: border-box;
   width: 140px;
@@ -326,4 +330,11 @@ button:focus-visible,
 .resize-handle:focus-visible {
   outline: 2px solid #426b91;
   outline-offset: -2px;
+}
+
+.screen-icon {
+  flex: 0 0 auto;
+  color: #426b91;
+  font-size: 13px;
+  line-height: 1;
 }
