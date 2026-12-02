@@ -3,11 +3,14 @@
 import { createServer, request as httpRequest } from 'node:http';
 import { request as httpsRequest } from 'node:https';
 import { readFile } from 'node:fs/promises';
-import { extname } from 'node:path';
+import { extname, resolve, sep } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
-const assets = new URL('./dist/viewer/browser/', import.meta.url);
+const assets = process.env.VIEWER_DIST
+  ? pathToFileURL(resolve(process.env.VIEWER_DIST) + sep)
+  : new URL('./dist/viewer/browser/', import.meta.url);
 const types = {'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.ico':'image/x-icon'};
-createServer(async (req,res) => {
+const server = createServer(async (req,res) => {
   res.setHeader('Cache-Control','no-store');
   try {
     const path = new URL(req.url,'http://localhost').pathname;
@@ -46,4 +49,7 @@ createServer(async (req,res) => {
       res.writeHead(200,{'Content-Type':types[extname(path)]}).end(body);
     } else { res.writeHead(404).end(); }
   } catch { res.writeHead(404).end(); }
-}).listen(Number(process.env.PORT || 4201),'127.0.0.1');
+});
+server.listen(Number(process.env.PORT || 4201), '127.0.0.1', () => {
+  console.log(`DocView listening on http://127.0.0.1:${server.address().port}`);
+});

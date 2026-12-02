@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Simulation Dossier Client</title>
+<style>body{font:16px Arial;max-width:900px;margin:32px auto;padding:16px}label{display:block;margin:16px 0 6px}input,textarea{box-sizing:border-box;width:100%;padding:8px}textarea{font:14px monospace}button{margin-top:16px;padding:10px}#status{white-space:pre-wrap}</style>
+<script src="test-dossier-client.js" defer></script></head>
+<body>
+<h1>Simulation du lancement Dossier Client</h1>
+<p>Ce test ouvre wait.html puis envoie un formulaire POST contenant jsonDoc. Les valeurs sont modifiables ; un véritable idFlux de test est nécessaire pour récupérer un PDF réel.</p>
+<label for="base">Adresse de base du viewer (sans /faces/view.faces)</label>
+<input id="base" type="url" required>
+<label for="client">Nom du client (simule le contexte labelClient)</label>
+<input id="client" value="Client de test">
+<label for="params">Paramètres du dossier</label>
+<textarea id="params" rows="17">{
+  "nbId": 1,
+  "idFlux": ["REMPLACER_PAR_UN_ID_FLUX_VALIDE"],
+  "refDeclaration": "007123456",
+  "cleDeclaration": "Y",
+  "sessionId": "F",
+  "userId": "UTILISATEUR-TEST",
+  "nomClient": "Client de test"
+}</textarea>
+<p>Pour tester les pièces jointes, ajouter idSequence et listePiecesJointes avec les valeurs de votre environnement.</p>
+<button id="launch" type="button">Simuler Dossier Client</button>
+<p id="status" role="status" aria-live="polite"></p>
+<form id="launch-form" method="POST" target="doc-viewer" hidden>
+<input id="jsonDoc" name="jsonDoc" type="hidden">
+</form>
+</body></html>

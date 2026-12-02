@@ -18,6 +18,12 @@
             ],
             "styles": [
               "src/styles.scss"
+            ],
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "public"
+              }
             ]
           }
         },
