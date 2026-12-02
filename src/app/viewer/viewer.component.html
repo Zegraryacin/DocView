@@ -67,10 +67,6 @@
             (click)="toggleScreen()"
             [attr.aria-pressed]="secondaryScreen">
 
-            <span class="screen-icon" aria-hidden="true">
-              {{ secondaryScreen ? '✓' : '×' }}
-            </span>
-
             <span>
               {{ secondaryScreen ? 'secondaire' : 'principal' }}
             </span>

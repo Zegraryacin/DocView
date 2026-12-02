@@ -18,12 +18,12 @@ type LoadResult = { data: DocumentsAis | DocumentsLre } | { error: ViewerError }
   styleUrl: './viewer.component.scss'
 })
 export class ViewerComponent implements OnInit {
-  menuWidth = 340;
+  menuWidth = 400;
 menuCollapsed = false;
 isResizing = false;
 
 private startX = 0;
-private startWidth = 340;
+private startWidth = 400;
 private activePointerId: number | null = null;
 
 /**

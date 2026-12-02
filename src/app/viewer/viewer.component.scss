@@ -26,12 +26,12 @@
 
 .sidebar {
   flex: 0 0 auto;
-  width: 340px;
+  width: 400px;
   min-width: 0;
   box-sizing: border-box;
 
   padding: 8px;
-  overflow-x: hidden;
+  overflow-x: auto;
   overflow-y: auto;
 
   background: #f5f5f5;
@@ -84,18 +84,18 @@
 /* POSITIONNEMENT ECRAN */
 
 .screen-position {
-  display: flex;
+  display: grid;
+  grid-template-columns: max-content 140px;
   align-items: center;
-  justify-content: space-between;
-  gap: 5px;
-
+  column-gap: 16px;
   padding: 3px 4px;
+  min-height: 28px;
 }
 
 .label-monitor {
-  font-size: 13px;
-  font-weight: bold;
-  color: black;
+  font: bold 14px Arial, Helvetica, sans-serif;
+  color: #000;
+  white-space: nowrap;
 }
 
 /* BOUTONS BLUESKY */
@@ -132,21 +132,21 @@
 }
 
 .screen-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-
-  min-width: 115px;
-  min-height: 24px;
-  padding: 3px 8px;
+  appearance: none;
+  box-sizing: border-box;
+  width: 140px;
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid #bed6f8;
+  border-radius: 0;
+  background: linear-gradient(to bottom, #f2f7ff, #dbe8f9 45%, #bed6f8);
+  font: bold 14px Arial, Helvetica, sans-serif;
+  line-height: 22px;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
 }
 
-.screen-icon {
-  font-size: 13px;
-  font-weight: bold;
-  color: #426b91;
-}
 
 /* SESSION */
 
@@ -156,7 +156,7 @@
   align-items: center;
 
   padding: 3px 4px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: bold;
   color: black;
 }
@@ -174,7 +174,7 @@
   margin: 0;
   padding: 3px 4px;
 
-  font-size: 13px;
+  font-size: 14px;
   font-weight: bold;
 }
 
@@ -310,7 +310,7 @@ app-pdf-viewer {
 .message {
   padding: 20px;
   font-family: Arial, Helvetica, sans-serif;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .notice {
